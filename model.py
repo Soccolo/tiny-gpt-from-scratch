@@ -328,8 +328,13 @@ def pick_block_size(default_size):
     return max(default_size, 1)
     pass
 
-# Step 39 - slice_x_at_offset (not yet solved)
-# TODO: implement
+# Step 39 - slice_x_at_offset
+import numpy as np
+
+def slice_x_at_offset(data, i, block_size):
+    """Return the input window data[i : i + block_size]."""
+    return np.asarray(data[i:i+block_size])
+    pass
 
 # Step 40 - slice_y_at_offset (not yet solved)
 # TODO: implement
