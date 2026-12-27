@@ -344,8 +344,12 @@ def slice_y_at_offset(data, i, block_size):
     return np.asarray(data[i+1 : i+1+block_size])
     pass
 
-# Step 41 - sample_random_batch_offsets (not yet solved)
-# TODO: implement
+# Step 41 - sample_random_batch_offsets
+def sample_random_batch_offsets(data_len, block_size, batch_size, rng):
+    """Sample batch_size random valid starting offsets for (block_size+1)-windows."""
+    starting_points = rng.integers(low = 0, high = data_len-block_size, size = batch_size)
+    return starting_points
+    pass
 
 # Step 42 - stack_x_batch (not yet solved)
 # TODO: implement
