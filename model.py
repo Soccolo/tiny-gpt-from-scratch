@@ -364,8 +364,18 @@ def stack_x_batch(data, offsets, block_size):
     return np.asarray(slice_list)
     pass
 
-# Step 43 - stack_y_batch (not yet solved)
-# TODO: implement
+# Step 43 - stack_y_batch
+import numpy as np
+
+def stack_y_batch(data, offsets, block_size):
+    """Stack per-offset Y windows into a 2D (B, block_size) target matrix."""
+    slice_list = []
+    for i in range(len(offsets)):
+        offset = offsets[i]
+        new_slice = slice_y_at_offset(data, offset, block_size)
+        slice_list.append(new_slice)
+    return np.asarray(slice_list)
+    pass
 
 # Step 44 - get_batch (not yet solved)
 # TODO: implement
