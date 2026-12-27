@@ -322,8 +322,11 @@ def slice_train_and_val(data, split_idx):
     return train, val
     pass
 
-# Step 38 - pick_block_size (not yet solved)
-# TODO: implement
+# Step 38 - pick_block_size
+def pick_block_size(default_size):
+    """Return the context length (block_size) for training windows."""
+    return max(default_size, 1)
+    pass
 
 # Step 39 - slice_x_at_offset (not yet solved)
 # TODO: implement
