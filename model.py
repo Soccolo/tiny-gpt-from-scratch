@@ -486,8 +486,14 @@ def sum_negative_log_probs(p_matrix, data):
     return -sum
     pass
 
-# Step 56 - average_nll (not yet solved)
-# TODO: implement
+# Step 56 - average_nll
+def average_nll(p_matrix, data):
+    # TODO: return mean negative log likelihood per bigram over consecutive pairs in data.
+    nll_list = []
+    for i in range(len(data)-1):
+        nll_list.append(-log_prob_of_pair(p_matrix, data[i], data[i+1]))
+    return np.mean(nll_list)
+    pass
 
 # Step 57 - initialize_w_random (not yet solved)
 # TODO: implement
