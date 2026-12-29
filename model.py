@@ -52,7 +52,7 @@ def decode_int(token_id, itos):
 def decode_ids(ids, itos):
     """Decode a list of token ids into a string using itos."""
     # TODO: map each id through decode_int and join the characters into one string.
-    if ids == []:
+    if len(ids) == []:
         result = ''
     else:
         result = ''
@@ -463,8 +463,12 @@ def generate_sequence(p_matrix, start_id, length, rng):
 
     pass
 
-# Step 53 - decode_generated_sequence (not yet solved)
-# TODO: implement
+# Step 53 - decode_generated_sequence
+def decode_generated_sequence(ids, itos):
+    """Decode a generated 1D array/list of token ids into a string via itos."""
+    # TODO: turn ids into a readable string using itos
+    return decode_ids(ids, itos)
+    pass
 
 # Step 54 - log_prob_of_pair (not yet solved)
 # TODO: implement
