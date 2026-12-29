@@ -531,8 +531,26 @@ def forward_logits_onehot(onehot, w_matrix):
     return matmul(onehot, w_matrix)
     pass
 
-# Step 61 - observe_lookup_equivalence (not yet solved)
-# TODO: implement
+# Step 61 - observe_lookup_equivalence
+import numpy as np
+
+def observe_lookup_equivalence(w, ids):
+    """Show that one-hot @ W equals W[ids] for a small example.
+    Returns a dict with keys 'onehot_result' and 'index_result'.
+    """
+    # TODO: compute logits two ways and return both in a dict
+    B = len(ids)
+    V = len(w)
+    onehot_result = forward_logits_onehot(one_hot_encode_batch(ids, V), w)
+    index_result = np.zeros((B, V))
+    for i in range(B):
+        index_result[i] = w[ids[i]]
+    vocab = {
+        'onehot_result': onehot_result,
+        'index_result': index_result
+    }
+    return vocab
+    pass
 
 # Step 62 - forward_logits_lookup (not yet solved)
 # TODO: implement
